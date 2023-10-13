@@ -131,8 +131,8 @@ select c.id_cliente, c.nombre, direccion, telefono, r.id_sucursal, su.nombre as 
 inner join reservaplsql r on c.id_cliente = r.id_cliente inner join sucursalplsql su on su.id_sucursal = r.id_sucursal
 where r.id_sucursal = '20';
 
--- Muestra los datos de la tabla de "clienteplsql" donde los clientes hayan reservado en una sucursal en específico, en
--- este caso en la que le corresponde el id 20. Además, muestra el id y el nombre de dicha sucursal.
+-- Muestra los datos de la tabla de "clienteplsql" donde los clientes hayan reservado en una sucursal en específico, 
+-- en este caso en la que le corresponde el id 20. Además, muestra el id y el nombre de dicha sucursal.
 ```
 <img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/566fd53c-1f7b-432c-a4df-a306c7f2ca8a' width='900'>
 
@@ -216,7 +216,8 @@ order by cantidad_alquileres desc) cant on c.id_cliente = cant.id_cliente where 
 from clienteplsql c inner join alquilerplsql al on al.id_cliente = c.id_cliente 
 group by c.id_cliente order by cantidad_alquileres desc));
 
--- Muestra los datos del cliente y la cantidad  de alquileres realizadas que hayan hecho la mayor cantidad de alquileres.
+-- Muestra los datos del cliente y la cantidad  de alquileres realizadas que hayan hecho la mayor 
+-- cantidad de alquileres.
 ```
 <img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/b78e9bf7-d5d5-473d-8d13-80c0cee60b83' width='1200'>
 
@@ -346,10 +347,10 @@ inner join alquilerplsql al on c.id_cliente = al.id_cliente
 inner join reservaplsql r on r.id_reserva = al.id_reserva and r.id_cliente = al.id_cliente 
 inner join sucursalplsql su on su.id_sucursal = r.id_sucursal where ciudad = 'Cartagena';
 
--- Muestra los datos de los clientes mas el id de la sucursal y la ciudad en la que se encuentra, en este caso en Cartagena. 
--- Se tienen como especificaciones que los id_cliente sean los mismos al unir las tablas "clienteplsql" con "alquilerplsql" 
--- y que los id_cliente e id_reserva sean los mismos al unir la tabla de la unión de las dos antes mencionadas y la tabla 
--- "reservaplsql" para que se cumplan correctamente las relaciones.
+-- Muestra los datos de los clientes mas el id de la sucursal y la ciudad en la que se encuentra, en este caso en
+-- Cartagena. Se tienen como especificaciones que los id_cliente sean los mismos al unir las tablas "clienteplsql"
+-- con "alquilerplsql" y que los id_cliente e id_reserva sean los mismos al unir la tabla de la unión de las dos 
+-- antes mencionadas y la tabla "reservaplsql" para que se cumplan correctamente las relaciones.
 ```
 <img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/d1bafed4-7686-4be4-bec9-9313e0c16f88' width='1200'>
 
@@ -446,10 +447,12 @@ select distinct * from reservaplsql where id_cliente = 5;
 
 Luego se hace la eliminación de los registros de las reservas de dicho cliente y se vuelve a hacer la consulta de los registros del cliente en específico.
 ```sql
-delete from reservaplsql                                    -- Elimina todos los registros de la tabla "reservaplsql" (todas las reservas), que 
-where id_cliente = 5;                                       -- hayan sido realizadas por un cliente en específico, en este caso, los de id 5.
+delete from reservaplsql                 -- Elimina todos los registros de la tabla "reservaplsql" (todas las
+where id_cliente = 5;                    -- reservas), que hayan sido realizadas por un cliente en específico, 
+                                         -- en este caso, los de id 5.
 
-select distinct * from reservaplsql where id_cliente = 5;
+select distinct * from reservaplsql 
+where id_cliente = 5;
 ```
 <img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/279af6d3-97f9-4e98-8df0-1082f628f002' width='600'>
 
