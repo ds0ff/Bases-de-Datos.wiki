@@ -146,7 +146,7 @@ left join reservaplsql r on r.id_cliente = c.id_cliente where r.id_reserva is nu
 
 ***
 
-### 4. Agregación y Agrupamiento
+## 4. Agregación y Agrupamiento
 4.1. Contar cuántos autos hay de cada marca en la tabla "Auto".
 ```sql
 select marca,count(marca) as cantidad from autoplsql group by marca; -- Muestra una tabla donde se pueda ver la cantidad de autos por marca.
@@ -197,7 +197,7 @@ select round(avg(ano)) as promedio_anos from autoplsql; -- Muestra el promedio d
 
 ***
 
-### 5. Subconsultas
+## 5. Subconsultas
 5.1. Mostrar los clientes que han realizado al menos una reserva.
 ```sql
 select c.id_cliente,c.nombre,direccion,telefono from clienteplsql c    -- Muestra los datos de los clientes que están registrados
@@ -322,7 +322,7 @@ on su.id_sucursal = r.id_sucursal where su.id_sucursal = 609;
 
 ***
 
-### 6. Actualizaciones y Eliminaciones
+## 6. Actualizaciones y Eliminaciones
 6.1. Actualizar la dirección de un cliente específico.
 
 Primero, se visualiza el registro de un cliente en específico.
