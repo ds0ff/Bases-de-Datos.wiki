@@ -220,10 +220,33 @@ Pero, si la condición de la fecha de inicio fuera la única en el código, se r
 <br>
 <br>
 
-Como un ejemplo de que se debería tener el formato de fecha correcto, se usará el cliente con id 609.
+<hr width="70%" />
+
+Como un ejemplo de que se debería tener el formato de fecha correcto, se usará el cliente con id 609, que, como se puede ver, sí ha hecho alquileres.
 
 <img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/8c60cb3f-3856-4cea-80dc-f895a7c7821f' width='600'>
 
+<br>
+<br>
+
+Y, usando el código original, se retorna el error.
+
+<img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/3e0cda92-5e56-4486-8237-8d6d7ba43709' width='600'>
+
+<br>
+<br>
+
+Por ello, se cambiará al formato correcto.
+```sql
+SELECT a.marca, a.modelo FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto 
+WHERE al.id_cliente = 609 AND al.fecha_inicio = '27/09/2023';
+```
+<img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/7fec359c-3e39-4ddd-b245-10d5378e0210' width='300'>
+
+<br>
+<br>
+
+Muestra la marca y el modelo de los autos que fueron alquilados por el cliente con id 609 el día 27 de septiembre de 2023 (27/09/2023).
 
 ***
 
@@ -231,10 +254,12 @@ Como un ejemplo de que se debería tener el formato de fecha correcto, se usará
 ```sql
 SELECT * FROM AlquilerPLSQL WHERE fecha_fin - fecha_inicio > 7;
 ```
-<img src='' width='900'>
+<img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/b0f6c7b3-2027-4f12-a70b-5602824eb17c' width='550'>
 
 <br>
 <br>
+
+Muestra todos los detalles de los alquileres en los que su duración fue mayor a 7 días.
 
 ***
 
@@ -243,10 +268,23 @@ SELECT * FROM AlquilerPLSQL WHERE fecha_fin - fecha_inicio > 7;
 SELECT c.nombre, COUNT(*) AS numero_alquileres FROM ClientePLSQL c JOIN AlquilerPLSQL a 
 ON c.id_cliente = a.id_cliente GROUP BY c.nombre ORDER BY numero_alquileres DESC LIMIT 1;
 ```
-<img src='' width='900'>
+<img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/174068a4-acf2-4016-b17e-ad3c6f4e3ae7' width='400'>
 
 <br>
 <br>
+
+Retorna error ya que en SQL Oracle, el comando LIMIT no existe, en cambio, se utiliza ```WHERE numrows <= NUM```, donde NUM es el número del index de las filas que se quieren observar.
+```sql
+SELECT nombre, numero_alquileres FROM (SELECT c.nombre, COUNT(*) AS numero_alquileres 
+FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente GROUP BY c.nombre 
+ORDER BY numero_alquileres DESC) WHERE rownum <= 1;
+```
+<img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/3dc819ae-ed6a-4fcd-b761-fda285c7f6d9' width='400'>
+
+<br>
+<br>
+
+Muestra el nombre del cliente y el número de alquileres hechos por él del cliente que haya hecho la mayor cantidad de alquileres.
 
 ***
 
@@ -255,10 +293,25 @@ ON c.id_cliente = a.id_cliente GROUP BY c.nombre ORDER BY numero_alquileres DESC
 SELECT a.marca, a.modelo, COUNT(*) AS numero_alquileres FROM AutoPLSQL a JOIN AlquilerPLSQL al 
 ON a.id_auto = al.id_auto GROUP BY a.marca, a.modelo ORDER BY numero_alquileres DESC LIMIT 1;
 ```
-<img src='' width='900'>
+<img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/84a1c799-5c1f-4717-b2bf-508756eec0b3' width='400'>
 
 <br>
 <br>
+
+Retorna el error por lo mismo del anterior punto.
+
+```sql
+SELECT marca, modelo, numero_alquileres 
+FROM (SELECT a.marca, a.modelo, COUNT(*) AS numero_alquileres FROM AutoPLSQL a 
+JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto GROUP BY a.marca, a.modelo 
+ORDER BY numero_alquileres DESC) WHERE rownum <= 1;
+```
+<img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/a71cefca-d722-44d5-b95b-0c93a9a67f08' width='400'>
+
+<br>
+<br>
+
+Muestra la marca y el modelo y el número de veces que fue alquilado el auto con mayor cantidad de veces que fue alquilado.
 
 ***
 
@@ -271,6 +324,7 @@ ON s.id_sucursal = al.id_sucursal GROUP BY s.nombre ORDER BY numero_alquileres D
 
 <br>
 <br>
+
 
 ***
 
