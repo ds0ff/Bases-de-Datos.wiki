@@ -122,7 +122,8 @@ SELECT * FROM AlquilerPLSQL WHERE id_sucursal = 1;
 
 Retorna un error, ya que no existe la columna _id_sucursal_ en la tabla "alquilerplsql". Para poder filtrar por sucursal donde se ha hecho cada alquiler, se debería hacer una unión con la tabla "reservaplsql", ya que esta contiene las columnas _id_reserva_ para poderla unir con "alquilerplsql" (la cual también tiene esa columna), y _id_sucursal_ para poder filtrar por esta.
 ```sql
-SELECT distinct al.* FROM AlquilerPLSQL al JOIN ReservaPLSQL r on al.id_reserva = r.id_reserva WHERE id_sucursal = 1; 
+SELECT distinct al.* FROM AlquilerPLSQL al JOIN ReservaPLSQL r 
+ON al.id_reserva = r.id_reserva WHERE id_sucursal = 1; 
 ```
 <img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/91f70e79-5846-404f-b0e7-f5b800ecf8cc' width='600'>
 
@@ -298,7 +299,7 @@ ON a.id_auto = al.id_auto GROUP BY a.marca, a.modelo ORDER BY numero_alquileres 
 <br>
 <br>
 
-Retorna el error por lo mismo del anterior punto.
+Retorna un error por lo mismo del anterior punto. Haciendo los cambios:
 
 ```sql
 SELECT marca, modelo, numero_alquileres 
@@ -320,11 +321,35 @@ Muestra la marca y el modelo y el número de veces que fue alquilado el auto con
 SELECT s.nombre, COUNT(*) AS numero_alquileres FROM SucursalPLSQL s JOIN AlquilerPLSQL al 
 ON s.id_sucursal = al.id_sucursal GROUP BY s.nombre ORDER BY numero_alquileres DESC LIMIT 1;
 ```
-<img src='' width='900'>
+<img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/45ded68a-2f03-4b4d-94fe-b703adcf2b3e' width='400'>
 
 <br>
 <br>
 
+Retorna un error por lo mismo de los anteriores puntos. Haciendo los cambios:
+
+```sql
+SELECT nombre, numero_alquileres FROM (SELECT s.nombre, COUNT(*) AS numero_alquileres 
+FROM SucursalPLSQL s JOIN AlquilerPLSQL al ON s.id_sucursal = al.id_sucursal 
+GROUP BY s.nombre ORDER BY numero_alquileres DESC) WHERE rownum <= 1;
+```
+<img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/198262d1-1306-4f7f-a1b0-371d8b3eeb0d' width='400'>
+
+<br>
+<br>
+
+Sin embargo, retorna otro error ya que, como se ha mencionado en anteriores puntos, la tabla "alquilerplsql" no tiene la columna _id_sucursal_, por lo que se hará lo mismo de antes.
+```sql
+SELECT nombre, numero_alquileres FROM (SELECT s.nombre, COUNT(*) AS numero_alquileres FROM SucursalPLSQL s 
+JOIN ReservaPLSQL r ON s.id_sucursal = r.id_sucursal JOIN AlquilerPLSQL al ON r.id_reserva = al.id_reserva 
+GROUP BY s.nombre ORDER BY numero_alquileres DESC) WHERE rownum <= 1;
+```
+<img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/e23a2666-22d2-4ef2-a2da-1d2d03c02b3e' width='400'>
+
+<br>
+<br>
+
+Muestra el nombre y número de alquileres de la sucursal con la mayor cantidad de alquileres realizados allí.
 
 ***
 
@@ -333,10 +358,23 @@ ON s.id_sucursal = al.id_sucursal GROUP BY s.nombre ORDER BY numero_alquileres D
 SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL 
 GROUP BY EXTRACT(MONTH FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;
 ```
-<img src='' width='900'>
+<img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/bf87e5a8-86e5-4b52-8bc2-07cccb9d316a' width='400'>
 
 <br>
 <br>
+
+Retorna el mismo error de los anteriores puntos. Haciendo los cambios:
+```sql
+SELECT mes, numero_alquileres FROM (SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, 
+COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) 
+ORDER BY numero_alquileres DESC) WHERE rownum <= 1;
+```
+<img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/4f969eaa-c047-4223-9316-e33dbfb78511' width='400'>
+
+<br>
+<br>
+
+Muestra el mes y el número de alquileres realizados en ese mes en el que hubo la mayor cantidad de alquileres.
 
 ***
 
@@ -345,10 +383,33 @@ GROUP BY EXTRACT(MONTH FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 
 SELECT EXTRACT(DAYOFWEEK FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL 
 GROUP BY EXTRACT(DAYOFWEEK FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;
 ```
-<img src='' width='900'>
+<img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/0ebd9ccc-24e0-4bcd-b4ba-946b1b2b0455' width='400'>
 
 <br>
 <br>
+
+Primero, retorna un error en el que falta un paréntesis, pero a lo que en realidad se refiere a que en ```EXTRACT(DAYOFWEEK FROM fecha_inicio)```, por lo que, al investigar, se encontró que DAYOFWEEK no existe en SQL Oracle. Por ello, se tiene este comando ```TO_CHAR(fecha_inicio, 'Day')```.
+```sql
+SELECT TO_CHAR(fecha_inicio, 'Day') AS dia_semana, COUNT(*) AS numero_alquileres 
+FROM AlquilerPLSQL GROUP BY TO_CHAR(fecha_inicio, 'Day') ORDER BY numero_alquileres DESC LIMIT 1;
+```
+<img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/3af29a97-f75e-4ab7-91d1-68eee429185e' width='400'>
+
+<br>
+<br>
+
+Ahora, retorna el mismo error de los anteriores puntos. Haciendo los cambios:
+```sql
+SELECT dia_semana, numero_alquileres FROM (SELECT TO_CHAR(fecha_inicio, 'Day') AS dia_semana, 
+COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY TO_CHAR(fecha_inicio, 'Day') 
+ORDER BY numero_alquileres DESC) WHERE rownum <= 1;
+```
+<img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/3f6dddf9-3983-4144-831c-e0ed713f5e2b' width='400'>
+
+<br>
+<br>
+
+Muestra el día de la semana y el número de alquileres realizados en ese día del que tiene por el momento la mayor cantidad de alquileres.
 
 ***
 
@@ -356,10 +417,22 @@ GROUP BY EXTRACT(DAYOFWEEK FROM fecha_inicio) ORDER BY numero_alquileres DESC LI
 ```sql
 SELECT * FROM AlquilerPLSQL ORDER BY precio DESC LIMIT 1;
 ```
-<img src='' width='900'>
+<img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/4f207daf-e12c-453f-a275-96394a0a21c6' width='400'>
 
 <br>
 <br>
+
+Retorna el mismo error de los anteriores puntos. Haciendo los cambios:
+```sql
+SELECT * FROM (SELECT * FROM AlquilerPLSQL ORDER BY precio DESC) WHERE rownum <= 1;
+```
+<img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/5ca78379-4e33-4110-93a9-5301aa39d3aa' width='400'>
+
+<br>
+<br>
+
+Ahora bien, retorna un error porque no existe la columna _precio_ en la tabla "alquilerplsql" ni en ninguna otra.
+Si estuviera, el resultado serían los detalles del alquiler más costoso de la tabla.
 
 ***
 
@@ -367,8 +440,16 @@ SELECT * FROM AlquilerPLSQL ORDER BY precio DESC LIMIT 1;
 ```sql
 SELECT * FROM AlquilerPLSQL ORDER BY precio ASC LIMIT 1;
 ```
-<img src='' width='900'>
+<img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/ec6fbf72-72f7-41f2-8e5e-ab5d827f3ec6' width='400'>
 
 <br>
 <br>
 
+Muestra el mismo error de los anteriores puntos, y aunque se arregle, se retornará el mismo error del precio porque, como se dijo anteriormente, esa columna no existe.
+
+<img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/c3ec1562-8a48-4303-b6e0-935517c59b4e' width='400'>
+
+<br>
+<br>
+
+Si estuviera, el resultado serían los detalles del alquiler menos costoso de la tabla.
