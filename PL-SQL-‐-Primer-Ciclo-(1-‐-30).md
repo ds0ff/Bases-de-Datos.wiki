@@ -484,4 +484,3 @@ select * from autoplsql where id_auto = 9;
 ```
 <img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/a443c4a5-3c29-4be8-8d09-f23a8576a9a2' width='600'>
 
-
