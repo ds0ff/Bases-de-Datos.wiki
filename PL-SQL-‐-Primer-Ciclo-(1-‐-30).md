@@ -427,10 +427,47 @@ Como se puede observar, el resultado es un error ya que como se eliminó el regi
 ***
 
 6.3. Marcar una reserva como completada actualizando la fecha de fin.
+
+Como la tabla "reservaplsql" no tiene alguna variable que tenga en cuenta la fecha final del alquiler, pero la tabla "alquilerplsql" sí, entonces en vez de cambiar la fecha de reserva, se actualizará la fecha de fin de la tabla de alquiler.
+
 ```sql
+update alquilerplsql                  -- actualiza la fecha fin (si no se tiene registrada) por   
+set fecha_fin = CURRENT_DATE          -- la fecha actual si el alquiler o la reserva finalizaron.
+where fecha_fin is null;
+```
+
+Ahora, como no hay ningún registro donde su fecha de fin no esté, se crearán tres registros para la tabla "alquilerplsql" y tres registros para "reservaplsql" para que se siga manteniendo el orden y las llaves primarias y foráneas que relacionan estas dos tablas, y poder ver cómo funciona el código.
+
+```sql
+insert into alquilerplsql (id_alquiler, id_cliente, id_auto, fecha_inicio, id_reserva) values (1000, 625, 4,'15/11/2023',4595);
+insert into alquilerplsql (id_alquiler, id_cliente, id_auto, fecha_inicio, id_reserva) values (1001, 626, 5,'15/11/2023',4596);
+insert into alquilerplsql (id_alquiler, id_cliente, id_auto, fecha_inicio, id_reserva) values (1002, 627, 6,'15/11/2023',4597);
+
+insert into reservaplsql(id_reserva, id_cliente, id_sucursal, fecha_reserva) values (4595, 625, 10, '14/11/2023');
+insert into reservaplsql(id_reserva, id_cliente, id_sucursal, fecha_reserva) values (4596, 626, 12, '14/11/2023');
+insert into reservaplsql(id_reserva, id_cliente, id_sucursal, fecha_reserva) values (4597, 627, 14, '14/11/2023');
 
 ```
-<img src='' width='400'>
+Y se hizo la consulta para poder visualizarlos.
+
+```sql
+select distinct * from reservaplsql r right join alquilerplsql al 
+on r.id_reserva = al.id_reserva and r.id_cliente = al.id_cliente
+where al.fecha_fin is null;
+```
+
+<img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/a5c81b68-adc0-4e52-92bb-268158de6636' width='900'>
+
+
+Ahora, se ejecuta el código con la actualización y se vuelven a visualizar.
+
+```sql
+select * from reservaplsql r right join alquilerplsql al 
+on r.id_reserva = al.id_reserva and r.id_cliente = al.id_cliente
+where r.id_reserva in (4595,4596,4597);
+```
+
+<img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/85ae9ff1-dbbf-4ebb-9964-76c3fe69a609' width='900'>
 
 ***
 
