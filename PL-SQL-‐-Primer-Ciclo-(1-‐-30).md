@@ -458,6 +458,8 @@ where al.fecha_fin is null;
 
 <img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/a5c81b68-adc0-4e52-92bb-268158de6636' width='900'>
 
+<br>
+<br>
 
 Ahora, se ejecuta el código con la actualización y se vuelven a visualizar.
 
