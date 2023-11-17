@@ -285,7 +285,7 @@ ORDER BY numero_alquileres DESC) WHERE rownum <= 1;
 <br>
 <br>
 
-Muestra el nombre del cliente y el número de alquileres hechos por él del cliente que haya hecho la mayor cantidad de alquileres.
+Muestra el nombre del cliente y el número de alquileres hechos por el cliente que haya hecho la mayor cantidad de alquileres.
 
 ***
 
