@@ -45,11 +45,9 @@ Muestra el nombre de los clientes y la marca y el modelo de los autos que hayan 
 
 ### 72. 
 ```sql
-CREATE VIEW vista_autos_alquilados_cliente_fecha AS SELECT a.marca, a.modelo FROM AutoPLSQL a JOIN AlquilerPLSQL al 
-ON a.id_auto = al.id_auto WHERE al.id_cliente = 1 AND al.fecha_inicio = '2023-09-27'; 
+CREATE VIEW vista_autos_alquilados_cliente_fecha AS SELECT a.marca, a.modelo FROM AutoPLSQL a 
+JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto WHERE al.id_cliente = 1 AND al.fecha_inicio = '2023-09-27'; 
 ```
-
-
 
 ```sql
 -- Modificación porque la vista ya existe
@@ -78,7 +76,8 @@ CREATE VIEW vista_alquileres_mas_7dias AS SELECT * FROM AlquilerPLSQL WHERE fech
 
 ```sql
 -- Modificación porque la vista ya existe
-CREATE OR REPLACE VIEW vista_alquileres_mas_7dias AS SELECT * FROM AlquilerPLSQL WHERE fecha_fin - fecha_inicio > 7; 
+CREATE OR REPLACE VIEW vista_alquileres_mas_7dias AS 
+SELECT * FROM AlquilerPLSQL WHERE fecha_fin - fecha_inicio > 7; 
 
 -- Llamándola:
 SELECT * FROM vista_alquileres_mas_7dias;
@@ -100,8 +99,10 @@ JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente GROUP BY c.nombre ORDER BY n
 
 ```sql
 -- Modificación porque la vista ya existe 
-CREATE OR REPLACE VIEW vista_clientes_mas_alquileres AS SELECT c.nombre, COUNT(*) AS numero_alquileres FROM ClientePLSQL c 
-JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente GROUP BY c.nombre ORDER BY numero_alquileres DESC;
+CREATE OR REPLACE VIEW vista_clientes_mas_alquileres AS 
+SELECT c.nombre, COUNT(*) AS numero_alquileres FROM ClientePLSQL c 
+JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente GROUP BY c.nombre 
+ORDER BY numero_alquileres DESC;
 
 -- Llamándola:
 SELECT * FROM vista_clientes_mas_alquileres;
@@ -112,17 +113,29 @@ SELECT * FROM vista_clientes_mas_alquileres;
 <br>
 <br>
 
-Muestra el nombre y la cantidad de alquileres de los clientes.
+Muestra el nombre y la cantidad de alquileres de los clientes, organizado desde el que más hasta el que menos alquileres han hecho.
 ***
 
 ### 75. 
 ```sql
-CREATE VIEW vista_autos_mas_alquileres AS SELECT a.marca, a.modelo, COUNT(*) AS numero_alquileres 
-FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto GROUP BY a.marca, a.modelo 
+CREATE VIEW vista_autos_mas_alquileres AS 
+SELECT a.marca, a.modelo, COUNT(*) AS numero_alquileres FROM AutoPLSQL a 
+JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto GROUP BY a.marca, a.modelo 
 ORDER BY numero_alquileres DESC; 
 ```
 
-<img src='' width='900'>
+```sql
+-- Modificación porque la vista ya existe
+CREATE OR REPLACE VIEW vista_autos_mas_alquileres AS 
+SELECT a.marca, a.modelo, COUNT(*) AS numero_alquileres FROM AutoPLSQL a 
+JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto GROUP BY a.marca, a.modelo 
+ORDER BY numero_alquileres DESC; 
+
+-- Llamándola:
+SELECT * FROM vista_autos_mas_alquileres;
+```
+
+<img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/8737143b-f210-4a6e-8a63-665af3412c40' width='300'>
 
 <br>
 <br>
