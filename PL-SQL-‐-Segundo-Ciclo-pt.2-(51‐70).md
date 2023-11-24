@@ -502,6 +502,7 @@ Retorna error porque la tabla "autoplsql" no tiene la columna _fecha_inicio_, pe
 ```sql
 SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto 
 WHERE precio < 10000 AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30';
+
 ```
 
 <img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/18ca5332-cfbf-4356-914a-b5cfa94a1237' width='400'>
@@ -512,10 +513,8 @@ WHERE precio < 10000 AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30';
 Retorna otro error porque no hay ninguna columna que contenga el precio de cada auto en la tabla "autoplsql" ni en nunguna otra tabla. Además, al final del comando, las fechas de la consulta no tienen el mismo formato que el de la columna _fecha_inicio_.
 
 ```sql
-SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a 
-JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto 
-WHERE precio < 10000 AND fecha_inicio 
-BETWEEN TO_DATE('2023-09-01','YYYY-MM-DD') 
+SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto 
+WHERE precio < 10000 AND fecha_inicio BETWEEN TO_DATE('2023-09-01','YYYY-MM-DD') 
 AND TO_DATE('2023-09-30','YYYY-MM-DD');
 ```
 
