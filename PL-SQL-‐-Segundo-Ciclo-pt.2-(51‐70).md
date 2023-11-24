@@ -489,7 +489,8 @@ Muestra todos los datos de lo s clientes que se llamen Juan (sin importar si es 
 
 ### 70.
 ```sql
-SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a WHERE precio < 10000 AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30';
+SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a WHERE precio < 10000 
+AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30';
 ```
 
 <img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/8750dcab-78c4-48c5-a4e8-da44cd97cdba' width='400'>
