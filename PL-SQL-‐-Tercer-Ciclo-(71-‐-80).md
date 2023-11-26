@@ -208,14 +208,15 @@ Muestra la cantidad de alquileres hechos por mes, del mayor al menor.
 
 ### 78.
 ```sql
-CREATE VIEW vista_dias_semana_mas_alquileres AS SELECT EXTRACT(DAYOFWEEK FROM fecha_inicio) AS dia_semana, 
-COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(DAYOFWEEK FROM fecha_inicio) 
-ORDER BY numero_alquileres DESC; 
+CREATE VIEW vista_dias_semana_mas_alquileres AS 
+SELECT EXTRACT(DAYOFWEEK FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres 
+FROM AlquilerPLSQL GROUP BY EXTRACT(DAYOFWEEK FROM fecha_inicio) ORDER BY numero_alquileres DESC; 
 ```
 
 ```sql
-CREATE OR REPLACE VIEW vista_dias_semana_mas_alquileres AS SELECT EXTRACT(DAYOFWEEK FROM fecha_inicio) AS dia_semana, 
-COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(DAYOFWEEK FROM fecha_inicio) ORDER BY numero_alquileres DESC; 
+CREATE OR REPLACE VIEW vista_dias_semana_mas_alquileres AS 
+SELECT EXTRACT(DAYOFWEEK FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres 
+FROM AlquilerPLSQL GROUP BY EXTRACT(DAYOFWEEK FROM fecha_inicio) ORDER BY numero_alquileres DESC; 
 ```
 
 <img src='https://github.com/ds0ff/Bases-de-Datos/assets/98104050/f7693ebd-5e68-4c86-87bd-b7b6486d1928' width='800'>
